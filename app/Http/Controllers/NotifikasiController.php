@@ -19,6 +19,10 @@ class NotifikasiController extends Controller
         abort_unless($notifikasi->user_id === $request->user()->id, 403);
         $notifikasi->update(['sudah_dibaca' => true]);
 
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'belum' => $this->belum($request)]);
+        }
+
         return back();
     }
 
@@ -26,6 +30,15 @@ class NotifikasiController extends Controller
     {
         $request->user()->notifikasi()->where('sudah_dibaca', false)->update(['sudah_dibaca' => true]);
 
+        if ($request->expectsJson()) {
+            return response()->json(['ok' => true, 'belum' => 0]);
+        }
+
         return back()->with('success', 'Semua notifikasi ditandai sudah dibaca.');
+    }
+
+    private function belum(Request $request): int
+    {
+        return $request->user()->notifikasi()->where('sudah_dibaca', false)->count();
     }
 }

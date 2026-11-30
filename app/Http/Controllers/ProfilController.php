@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Kebun;
+use App\Models\Petani;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
@@ -10,7 +12,21 @@ class ProfilController extends Controller
 {
     public function edit(Request $request)
     {
-        return view('profil.edit', ['pengguna' => $request->user()]);
+        $user = $request->user();
+        $petani = $user->petani;
+
+        $ringkasan = $user->isAdmin()
+            ? ['petani' => Petani::count(), 'kebun' => Kebun::count()]
+            : [
+                'kebun' => $petani ? $petani->kebun()->count() : 0,
+                'luas' => $petani ? (float) $petani->kebun()->sum('luas_ha') : 0,
+            ];
+
+        return view('profil.edit', [
+            'pengguna' => $user,
+            'petani' => $petani,
+            'ringkasan' => $ringkasan,
+        ]);
     }
 
     public function update(Request $request)

@@ -1,0 +1,103 @@
+/* Halaman login ReSawit */
+@property --angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+:root{--g900:#06301F;--g800:#0B3B2A;--g700:#0B5C3A;--g600:#1F7A55;--lime:#B4EB0F;--tx:#0F1F18;--mu:#5B6B63;--err:#A3300F}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:"Poppins","Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tx);background:#F7F9F8;color-scheme:light}
+.login{display:grid;grid-template-columns:1.05fr 1fr;min-height:100vh}
+
+/* ---------- Panel kiri ---------- */
+.hero{position:relative;overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff;padding:40px;background:#0B3B2A}
+.hero .scene,.hero .photo{position:absolute;inset:0;width:100%;height:100%;transform:scale(1.06);transition:transform .5s ease-out}
+.hero .photo{background-size:cover;background-position:center}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(135deg,rgba(4,52,40,.80) 0%,rgba(4,52,40,.42) 55%,rgba(4,52,40,.16) 100%)}
+.hero .inner{position:relative;z-index:3;max-width:540px}
+.hi{font-size:clamp(22px,2.6vw,34px);font-weight:500;margin:0 0 18px;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.wm{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(42px,5.2vw,68px);font-weight:700;margin-bottom:18px;letter-spacing:-.5px;text-shadow:0 4px 18px rgba(0,0,0,.28)}
+.wm img{width:clamp(50px,5vw,72px);height:auto;border-radius:18px;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:float 4.5s ease-in-out infinite}
+.wm em{font-style:normal;color:var(--lime)}
+.sub{font-size:clamp(18px,2.1vw,29px);font-weight:400;line-height:1.4;margin:0;text-shadow:0 2px 14px rgba(0,0,0,.3)}
+.rise{opacity:0;transform:translateY(20px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+
+/* daun melayang */
+.leaf{position:absolute;z-index:2;bottom:-40px;left:var(--x);width:var(--s);height:var(--s);background:rgba(180,235,15,.6);border-radius:0 100% 0 100%;opacity:0;animation:drift var(--d) linear infinite;animation-delay:var(--dl)}
+
+/* goyang daun palem */
+.palm{transform-box:fill-box;transform-origin:50% 100%;animation:sway 6s ease-in-out infinite alternate}
+
+/* ---------- Panel kanan ---------- */
+.panel{position:relative;display:grid;place-items:center;padding:32px;background:
+  radial-gradient(1000px 520px at 100% 0%,rgba(180,235,15,.14),transparent 60%),
+  radial-gradient(800px 480px at 0% 100%,rgba(31,122,85,.12),transparent 55%),#F7F9F8}
+.wrap{width:100%;max-width:470px}
+.card-wrap{--angle:0deg;padding:2px;border-radius:24px;
+  background:conic-gradient(from var(--angle),var(--lime),var(--g600),var(--g800),var(--g600),var(--lime));
+  box-shadow:0 26px 60px -22px rgba(6,48,31,.4);
+  animation:spin 7s linear infinite,pop .8s cubic-bezier(.2,.7,.2,1) both}
+.card{background:#fff;border-radius:22px;padding:34px 36px 30px}
+.card.shake{animation:shake .5s}
+.brand{display:flex;flex-direction:column;align-items:center;gap:4px}
+.brand img{width:62px;height:auto;border-radius:16px;animation:float 4.5s ease-in-out infinite}
+.brand b{font-size:22px;color:var(--g800);letter-spacing:-.3px}
+.brand b em{font-style:normal;color:var(--g600)}
+h1{margin:14px 0 22px;text-align:center;font-size:27px;font-weight:700;color:var(--g800)}
+
+.alert{background:#FDECE6;color:var(--err);border:1px solid #F6C7B8;border-radius:14px;padding:11px 16px;margin-bottom:16px;font-size:14px;animation:rise .4s both}
+
+.field{position:relative;margin-bottom:16px}
+.field label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ico{position:absolute;left:17px;top:50%;width:20px;height:20px;transform:translateY(-50%);fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--g800);transition:color .2s,transform .2s;pointer-events:none}
+.field input{width:100%;height:54px;border-radius:999px;border:2px solid var(--g800);padding:0 52px 0 48px;font:inherit;font-size:15px;background:#fff;color:var(--tx);outline:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+.field input::placeholder{color:#7a8a82}
+.field input:focus{border-color:var(--g600);box-shadow:0 0 0 5px rgba(180,235,15,.38);transform:translateY(-1px)}
+.field:focus-within .ico{color:var(--g600);transform:translateY(-50%) scale(1.12)}
+.eye{position:absolute;right:9px;top:50%;transform:translateY(-50%);width:38px;height:38px;border:0;background:none;border-radius:50%;cursor:pointer;color:var(--mu);display:grid;place-items:center;transition:background .2s,color .2s}
+.eye:hover{background:rgba(11,92,58,.09);color:var(--g800)}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.eye .slash{opacity:0;transition:opacity .2s}
+.eye[aria-pressed="true"] .slash{opacity:1}
+
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:2px 4px 16px;font-size:14px}
+.row label{display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--mu)}
+.row input{accent-color:var(--g700);width:16px;height:16px}
+.link{background:none;border:0;padding:0;font:inherit;color:var(--g700);font-weight:500;cursor:pointer}
+.link:hover{text-decoration:underline}
+
+.note{overflow:hidden;max-height:0;opacity:0;margin:0;font-size:13px;line-height:1.5;background:#F1F8E4;color:var(--g800);border-left:4px solid var(--lime);border-radius:10px;padding:0 14px;transition:max-height .35s ease,opacity .3s ease,margin .3s ease,padding .3s ease}
+.note.open{max-height:140px;opacity:1;margin:0 0 16px;padding:10px 14px}
+
+.btn-login{position:relative;overflow:hidden;width:100%;height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,var(--g700),var(--g800));color:#fff;font:inherit;font-size:16px;font-weight:700;letter-spacing:.1em;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn-login::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(-120%)}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(6,48,31,.65)}
+.btn-login:hover::after{animation:shine .9s}
+.btn-login:active{transform:translateY(0)}
+.btn-login.loading{color:transparent;pointer-events:none}
+.btn-login.loading::before{content:"";position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:rot .7s linear infinite}
+
+.help{margin:18px 0 0;text-align:center;font-size:14px;color:var(--tx)}
+.foot{margin:18px 0 0;text-align:center;font-size:12px;color:var(--mu)}
+
+/* ---------- Animasi ---------- */
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes spin{to{--angle:360deg}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@keyframes shine{to{transform:translateX(120%)}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes drift{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.85}100%{opacity:0;transform:translate(60px,-105vh) rotate(380deg)}}
+
+/* ---------- Responsif ---------- */
+@media(max-width:900px){
+  .login{grid-template-columns:1fr}
+  .hero{min-height:290px;padding:30px 20px}
+  .panel{padding:24px 16px 40px}
+  .card{padding:28px 22px 24px}
+  h1{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .rise{opacity:1;transform:none}
+  .card-wrap{opacity:1}
+}

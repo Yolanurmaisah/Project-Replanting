@@ -1,4 +1,4 @@
-@extends('layouts.admin.app')
+@extends(auth()->user()->isAdmin() ? 'layouts.admin.app' : 'layouts.petani.app')
 @section('title', 'Notifikasi')
 
 @section('content')

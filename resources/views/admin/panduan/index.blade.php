@@ -26,7 +26,7 @@
                     <b>{{ $p->judul }}</b>
                     <div class="mu">{{ count($p->poin) }} poin &middot; {{ \Illuminate\Support\Str::limit($p->poin[0] ?? '', 90) }}</div>
                     <div class="hint">
-                        Sumber: {{ $p->sumber }}
+                        Sumber: {{ $p->sumber_bersih }}
                         @if($p->tautan)
                             &middot; <a href="{{ $p->tautan }}" target="_blank" rel="noopener noreferrer" style="color:var(--okc);font-weight:700">Buka sumber &#8599;</a>
                         @else

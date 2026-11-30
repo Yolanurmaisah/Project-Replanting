@@ -1,0 +1,111 @@
+/* Halaman Profil Saya */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pf{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;align-items:start}
+.pf-side{position:sticky;top:96px}
+.pf-card,.pf-form{animation:pfUp .55s cubic-bezier(.2,.7,.2,1) both}
+.pf-form{animation-delay:.08s}
+@keyframes pfUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* ---- Kartu kiri ---- */
+.pf-card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 22px 44px -30px rgba(6,48,31,.55)}
+.pf-banner{height:116px;background:
+  radial-gradient(180px 120px at 85% 0%,rgba(180,235,15,.45),transparent 70%),
+  radial-gradient(220px 140px at 0% 100%,rgba(255,255,255,.14),transparent 70%),
+  linear-gradient(135deg,#0B3B2A,#1F7A55)}
+.pf-avatar{position:relative;width:116px;height:116px;margin:-58px auto 0}
+.pf-av-img{width:116px;height:116px;border-radius:50%;border:5px solid var(--card);background:var(--lime);color:#052E20;font-size:38px;font-weight:800;display:grid;place-items:center;overflow:hidden;box-shadow:0 12px 26px -12px rgba(0,0,0,.5)}
+.pf-av-img img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-cam{position:absolute;right:2px;bottom:4px;width:36px;height:36px;border-radius:50%;background:var(--hero);color:#fff;display:grid;place-items:center;cursor:pointer;border:3px solid var(--card);transition:transform .2s,background .2s}
+.pf-cam:hover{transform:scale(1.12) rotate(-6deg);background:#1F7A55}
+.pf-cam svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-ident{text-align:center;padding:14px 20px 4px}
+.pf-ident h2{margin:0 0 8px;font-size:20px}
+.pf-mail{margin-top:8px;color:var(--mu);font-size:13px;word-break:break-all}
+.pf-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:16px 20px 4px}
+.pf-stats div{background:var(--chip);border-radius:14px;padding:12px;text-align:center}
+.pf-stats b{display:block;font-size:22px;font-weight:800}
+.pf-stats span{font-size:12px;color:var(--mu)}
+.pf-lengkap{padding:16px 22px 4px}
+.pf-lengkap-top{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:8px}
+.pf-bar{height:9px;border-radius:99px;background:var(--chip);overflow:hidden}
+.pf-bar i{display:block;height:100%;width:var(--w,0%);border-radius:inherit;background:linear-gradient(90deg,#1F7A55,var(--lime));animation:pfGrow 1.1s .3s cubic-bezier(.2,.7,.2,1) both}
+@keyframes pfGrow{from{width:0}}
+.pf-meta{padding:10px 22px 18px}
+.pf-meta>div{font-size:13px}
+
+/* ---- Tab ---- */
+.pf-tabs{display:flex;gap:6px;margin-bottom:14px;padding:5px;background:var(--chip);border-radius:16px;width:max-content;max-width:100%}
+.pf-tab{display:flex;align-items:center;gap:8px;padding:10px 20px;border:0;border-radius:12px;background:none;color:var(--mu);font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s,box-shadow .2s}
+.pf-tab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pf-tab:hover{color:var(--tx)}
+.pf-tab.on{background:var(--card);color:var(--tx);box-shadow:0 6px 16px -8px rgba(6,48,31,.5)}
+
+/* ---- Form ---- */
+.pf-form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 28px}
+.pf-pane{display:none}
+.pf-pane.on{display:block;animation:pfUp .35s ease-out}
+.pf-h{margin:0 0 14px;font-size:16px}
+
+/* area unggah foto */
+.drop{display:flex;align-items:center;gap:18px;padding:20px 22px;border:2px dashed #1F7A55;border-radius:18px;background:rgba(31,122,85,.05);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.drop:hover{background:rgba(31,122,85,.1)}
+.drop.over{background:rgba(180,235,15,.22);border-color:#7DB800;transform:scale(1.01)}
+.drop-ic{flex:none;width:54px;height:54px;border-radius:16px;background:var(--hero);color:#fff;display:grid;place-items:center}
+.drop-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.drop-t{display:flex;flex-direction:column;gap:2px;min-width:0}
+.drop-t span{color:var(--mu);font-size:13px}
+.drop-t small{color:var(--mu);font-size:12px;word-break:break-all}
+.drop-t small.ok{color:var(--okc);font-weight:700}
+.pf-fmsg{margin-top:10px;padding:10px 14px;border-radius:12px;background:rgba(249,115,22,.14);color:var(--rc);font-weight:600;font-size:13px}
+.pf-fact{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.pf-fact:empty{display:none}
+
+/* data petani (hanya baca) */
+.pf-info{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pf-info>div{background:var(--chip);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.pf-info .lebar{grid-column:1 / -1}
+.pf-info span{font-size:12px;color:var(--mu)}
+.pf-info b{font-weight:700}
+
+/* password */
+.pw{position:relative}
+.pw .inp{padding-right:52px}
+.pw-eye{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--mu);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.pw-eye:hover{background:var(--chip);color:var(--tx)}
+.pw-eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pw-eye .slash{opacity:0;transition:opacity .2s}
+.pw-eye[aria-pressed="true"] .slash{opacity:1}
+.kuat{height:7px;border-radius:99px;background:var(--chip);overflow:hidden;margin-top:4px}
+.kuat i{display:block;height:100%;width:0;border-radius:inherit;background:#F97316;transition:width .3s,background .3s}
+.kuat i.cukup{background:#E8A200}
+.kuat i.kuat{background:#1F7A55}
+.hint.baik{color:var(--okc);font-weight:700}
+.hint.buruk{color:var(--rc);font-weight:700}
+.pf-tips{margin-top:6px;padding:16px 18px;border-radius:16px;background:rgba(180,235,15,.14);border-left:4px solid var(--lime);font-size:13px}
+.pf-tips ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:4px;color:var(--mu)}
+
+/* tombol simpan */
+.pf-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid var(--line)}
+.pf-actions .btn:disabled{opacity:.45;cursor:not-allowed}
+.pf-actions .btn.loading{position:relative;color:transparent;pointer-events:none}
+.pf-actions .btn.loading::after{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:pfRot .7s linear infinite}
+@keyframes pfRot{to{transform:rotate(360deg)}}
+.pf-actions .hint.ubah{color:var(--wc);font-weight:700}
+
+@media(max-width:1000px){
+  .pf{grid-template-columns:1fr}
+  .pf-side{position:static}
+}
+@media(max-width:600px){
+  .pf-form{padding:20px 16px}
+  .pf-info{grid-template-columns:1fr}
+  .drop{flex-direction:column;text-align:center}
+  .pf-tabs{width:100%}
+  .pf-tab{flex:1;justify-content:center;padding:10px 8px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* atribut hidden harus selalu menyembunyikan elemen */
+[hidden]{display:none!important}

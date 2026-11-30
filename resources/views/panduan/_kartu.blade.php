@@ -8,7 +8,7 @@
             @endforeach
         </ul>
         <div class="gsrc">
-            <span>Sumber: {{ $p->sumber }}</span>
+            <span>Sumber: {{ $p->sumber_bersih }}</span>
             @if($p->tautan)
                 <a class="lnk" href="{{ $p->tautan }}" target="_blank" rel="noopener noreferrer">Buka sumber &#8599;</a>
             @endif

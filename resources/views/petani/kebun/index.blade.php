@@ -1,4 +1,4 @@
-@extends('layouts.admin.app')
+@extends('layouts.petani.app')
 @section('title', 'Kebun Saya')
 
 @section('content')

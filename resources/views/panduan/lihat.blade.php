@@ -1,4 +1,4 @@
-@extends('layouts.admin.app')
+@extends(auth()->user()->isAdmin() ? 'layouts.admin.app' : 'layouts.petani.app')
 @section('title', 'Panduan Replanting')
 
 @section('content')
@@ -54,7 +54,7 @@
         <ol class="reflist">
             @foreach($rujukan as $r)
                 <li>
-                    <a href="{{ $r->tautan }}" target="_blank" rel="noopener noreferrer">{{ $r->sumber }}</a>
+                    <a href="{{ $r->tautan }}" target="_blank" rel="noopener noreferrer">{{ $r->sumber_bersih }}</a>
                 </li>
             @endforeach
         </ol>

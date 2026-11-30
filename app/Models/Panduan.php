@@ -17,6 +17,12 @@ class Panduan extends Model
         return $this->belongsTo(Tahapan::class);
     }
 
+    /** Sumber tanpa awalan "Sumber:" / "Sumber rujukan resmi:" agar label di tampilan tidak dobel. */
+    protected function sumberBersih(): Attribute
+    {
+        return Attribute::get(fn () => trim(preg_replace('/^\s*sumber(\s+rujukan(\s+resmi)?)?\s*:\s*/i', '', (string) $this->sumber)));
+    }
+
     /** Isi panduan dipecah per baris menjadi daftar poin (satu baris = satu poin). */
     protected function poin(): Attribute
     {
