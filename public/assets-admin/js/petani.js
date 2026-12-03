@@ -67,16 +67,17 @@
 
     /* ---------- Slideshow foto ---------- */
     var car = $('#carousel');
-    if (car) {
-        var slides = $$('.slide', car), dots = $('.car-dots', car), idx = 0, timer = null;
-        slides.forEach(function (s, i) {
+    var slides0 = car ? $$('.slide', car) : [];
+    if (car && slides0.length) {
+        var slides = slides0, dots = $('.car-dots', car), idx = 0, timer = null;
+        if (dots) slides.forEach(function (s, i) {
             var b = document.createElement('button');
             b.type = 'button';
             b.setAttribute('aria-label', 'Slide ' + (i + 1));
             b.addEventListener('click', function () { tampil(i); mulaiOtomatis(); });
             dots.appendChild(b);
         });
-        var titik = $$('button', dots);
+        var titik = dots ? $$('button', dots) : [];
         function tampil(i) {
             idx = (i + slides.length) % slides.length;
             slides.forEach(function (s, k) { s.classList.toggle('on', k === idx); });
@@ -87,8 +88,9 @@
             if (kurangiGerak || slides.length < 2) return;
             timer = setInterval(function () { tampil(idx + 1); }, 5500);
         }
-        $('.car-nav.prev', car).addEventListener('click', function () { tampil(idx - 1); mulaiOtomatis(); });
-        $('.car-nav.next', car).addEventListener('click', function () { tampil(idx + 1); mulaiOtomatis(); });
+        var tPrev = $('.car-nav.prev', car), tNext = $('.car-nav.next', car);
+        if (tPrev) tPrev.addEventListener('click', function () { tampil(idx - 1); mulaiOtomatis(); });
+        if (tNext) tNext.addEventListener('click', function () { tampil(idx + 1); mulaiOtomatis(); });
         car.addEventListener('mouseenter', function () { clearInterval(timer); });
         car.addEventListener('mouseleave', mulaiOtomatis);
         car.addEventListener('focusin', function () { clearInterval(timer); });

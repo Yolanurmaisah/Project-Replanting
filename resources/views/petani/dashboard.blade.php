@@ -17,26 +17,8 @@
     $tahapKebun = $kebun->pluck('tahapan_id')->unique()->values()->all();
     $tahapAwal = $kebunUtama ? $kebunUtama->tahapan_id : ($daftarTahap->first()->id ?? 0);
 
-    // ---- Pesan slideshow (setiap pesan dipasangkan dengan satu foto) ----
-    $pesan = [];
-    $pesan[] = ['h' => 'Selamat Datang, '.$namaDepan.' — Pemantauan & Panduan Replanting Kelapa Sawit', 'p' => null, 'cta' => null];
-    if ($jumlah === 0) {
-        $pesan[] = ['h' => 'Belum ada kebun terdaftar atas nama Anda', 'p' => 'Hubungi admin kelompok tani agar kebun Anda didaftarkan.', 'cta' => ['Lihat kontak admin', 'kontak', null, null]];
-    } elseif ($siapCount) {
-        $pesan[] = ['h' => $siapCount.' kebun Anda sudah siap replanting', 'p' => 'Mulai siapkan berkas pengajuan PSR bersama kelompok tani.', 'cta' => ['Lihat kebun', 'kebun', 'siap', null]];
-    } elseif ($dekatCount) {
-        $pesan[] = ['h' => $dekatCount.' kebun Anda mendekati masa replanting', 'p' => 'Saatnya menyiapkan dokumen dan keanggotaan kelompok tani.', 'cta' => ['Lihat kebun', 'kebun', 'mendekati', null]];
-    } else {
-        $pesan[] = ['h' => 'Semua kebun Anda dalam kondisi normal', 'p' => 'Terus pantau umur kebun Anda di ReSawit.', 'cta' => ['Lihat kebun', 'kebun', 'semua', null]];
-    }
-    $pesan[] = $kebunUtama
-        ? ['h' => 'Panduan tahap '.$kebunUtama->tahapan->nama_tahap.' sudah tersedia', 'p' => 'Dirangkum dari rujukan resmi, lengkap dengan tautan sumbernya.', 'cta' => ['Baca panduan', 'panduan', null, $kebunUtama->tahapan_id]]
-        : ['h' => 'Kenali alur '.$totalTahap.' tahap replanting', 'p' => 'Dari pengajuan sampai pemeliharaan tanaman muda.', 'cta' => ['Baca panduan', 'panduan', null, $tahapAwal]];
-    $pesan[] = ['h' => $belumDibaca ? $belumDibaca.' notifikasi belum Anda baca' : 'Tidak ada notifikasi baru', 'p' => $belumDibaca ? 'Cek peringatan umur kebun dan perubahan tahap replanting.' : 'Anda akan diberi tahu saat kebun mendekati masa replanting.', 'cta' => ['Buka notifikasi', 'notifikasi', null, null]];
-    $pesan[] = ['h' => 'Butuh bantuan? Hubungi Admin Kelompok Tani', 'p' => 'Untuk pendataan kebun, pengajuan PSR, atau bantuan akun.', 'cta' => ['Lihat kontak', 'kontak', null, null]];
-
+    // Foto slideshow (tanpa tulisan)
     $fotoSlide = collect($slideFoto);
-    $jmlSlide = $fotoSlide->isEmpty() ? count($pesan) : min(8, max($fotoSlide->count(), count($pesan)));
 
     // ---- Isi checklist rekomendasi ----
     if (! $kebunUtama) {
@@ -80,36 +62,31 @@
 {{-- ============================================================ --}}
 <div id="beranda" class="blk">
 
-    {{-- ---------- Slideshow foto ---------- --}}
-    <section class="hero-car rv" id="carousel" aria-roledescription="carousel" aria-label="Sorotan">
-        <div class="bg">@include('partials.kebun-scene')</div>
+    {{-- ---------- Sapaan (di luar foto) ---------- --}}
+    <div class="greet rv">
+        <h1>Halo, {{ $namaDepan }} 👋</h1>
+        <div class="mu">Pemantauan &amp; Panduan Replanting Kelapa Sawit</div>
+    </div>
 
-        <div class="slides">
-            @for($i = 0; $i < $jmlSlide; $i++)
-                @php
-                    $m = $pesan[$i % count($pesan)];
-                    $f = $fotoSlide->isEmpty() ? null : $fotoSlide[$i % $fotoSlide->count()];
-                @endphp
-                <div class="slide {{ $i === 0 ? 'on' : '' }}">
-                    <div class="slide-bg">
-                        @if($f)<div class="photo" style="background-image:url('{{ $f }}')"></div>@endif
+    {{-- ---------- Slideshow foto (tanpa tulisan) ---------- --}}
+    <section class="hero-car rv" id="carousel" aria-roledescription="carousel" aria-label="Foto kebun">
+        @if($fotoSlide->isEmpty())
+            <div class="bg">@include('partials.kebun-scene')</div>
+        @else
+            <div class="slides">
+                @foreach($fotoSlide as $f)
+                    <div class="slide {{ $loop->first ? 'on' : '' }}" role="group" aria-label="Foto {{ $loop->iteration }} dari {{ $fotoSlide->count() }}">
+                        <div class="slide-bg"><div class="photo" style="background-image:url('{{ $f }}')"></div></div>
                     </div>
-                    <div class="slide-txt">
-                        <h2>{{ $m['h'] }}</h2>
-                        @if($m['p'])<p>{{ $m['p'] }}</p>@endif
-                        @if($m['cta'])
-                            <a class="cta" href="#{{ $m['cta'][1] }}" data-goto="{{ $m['cta'][1] }}"
-                               @if($m['cta'][2]) data-filter="{{ $m['cta'][2] }}" @endif
-                               @if($m['cta'][3]) data-tahap="{{ $m['cta'][3] }}" @endif>{{ $m['cta'][0] }}</a>
-                        @endif
-                    </div>
-                </div>
-            @endfor
-        </div>
+                @endforeach
+            </div>
 
-        <button type="button" class="car-nav prev" aria-label="Slide sebelumnya">&#8249;</button>
-        <button type="button" class="car-nav next" aria-label="Slide berikutnya">&#8250;</button>
-        <div class="car-dots" role="tablist" aria-label="Pilih slide"></div>
+            @if($fotoSlide->count() > 1)
+                <button type="button" class="car-nav prev" aria-label="Foto sebelumnya">&#8249;</button>
+                <button type="button" class="car-nav next" aria-label="Foto berikutnya">&#8250;</button>
+                <div class="car-dots" role="tablist" aria-label="Pilih foto"></div>
+            @endif
+        @endif
     </section>
 
     {{-- ---------- Kartu ringkasan ---------- --}}
